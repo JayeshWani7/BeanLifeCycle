@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Registers the processor that handles @PostConstruct and @PreDestroy -->
+    <context:annotation-config/>
+
+    <!-- "department" is not declared here: CustomRegistryPostProcessor registers it -->
+    <bean id="employee"
+          class="com.example.Employee"
+          init-method="customInit"
+          destroy-method="customDestroy">
+
+        <property name="salary" value="50000"/>
+
+        <property name="department" ref="department"/>
+
+    </bean>
+
+    <bean id="registryProcessor"
+          class="com.example.CustomRegistryPostProcessor"/>
+
+    <bean id="factoryProcessor"
+          class="com.example.CustomBeanFactoryPostProcessor"/>
+
+    <bean id="beanProcessor"
+          class="com.example.CustomBeanPostProcessor"/>
+
+</beans>
