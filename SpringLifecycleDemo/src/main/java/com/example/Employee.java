@@ -1,8 +1,5 @@
 package com.example;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.beans.factory.BeanNameAware;
@@ -10,6 +7,9 @@ import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 
 /** Implements several lifecycle interfaces so their execution order can be observed. */
 public class Employee implements
@@ -69,12 +69,6 @@ public class Employee implements
         System.out.println("Salary: " + salary);
         System.out.println("Department: " + department.getName());
     }
-
-    @PreDestroy
-    public void preDestroy() {
-        System.out.println("Employee: @PreDestroy");
-    }
-
     @Override
     public void destroy() {
         System.out.println("Employee: DisposableBean.destroy()");
@@ -83,4 +77,10 @@ public class Employee implements
     public void customDestroy() {
         System.out.println("Employee: Custom destroy-method");
     }
+    @PreDestroy
+    public void preDestroy() {
+        System.out.println("Employee: @PreDestroy");
+    }
+
+    
 }
